@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annuaire — Gestion de contacts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <h1>Annuaire</h1>
+        <p class="subtitle">Enregistrez et recherchez vos contacts</p>
+      </div>
+      <div class="header-actions">
+        <span id="user-label" class="user-label"></span>
+        <button type="button" id="btn-export" class="btn btn-secondary">Exporter JSON</button>
+        <label class="btn btn-secondary btn-import">
+          Importer JSON
+          <input type="file" id="input-import" accept=".json" hidden>
+        </label>
+        <button type="button" id="btn-logout" class="btn btn-ghost">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel panel-form">
+        <h2 id="form-title">Ajouter une personne</h2>
+        <form id="person-form">
+          <input type="hidden" id="person-id">
+          <div class="form-grid">
+            <div class="field">
+              <label for="prenom">Prénom *</label>
+              <input type="text" id="prenom" required placeholder="Marie">
+            </div>
+            <div class="field">
+              <label for="nom">Nom *</label>
+              <input type="text" id="nom" required placeholder="Dupont">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="marie@exemple.fr">
+            </div>
+            <div class="field">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" placeholder="06 12 34 56 78">
+            </div>
+            <div class="field field-full">
+              <label for="adresse">Adresse</label>
+              <input type="text" id="adresse" placeholder="12 rue de la Paix, Paris">
+            </div>
+            <div class="field field-full">
+              <label for="notes">Notes</label>
+              <textarea id="notes" rows="2" placeholder="Informations complémentaires…"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">Enregistrer</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel" hidden>Annuler</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-list">
+        <div class="list-header">
+          <h2>Contacts <span id="count" class="badge">0</span></h2>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="search" id="search" placeholder="Rechercher par nom, email, téléphone…" autocomplete="off">
+          </div>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="api.js"></script>
+  <script src="export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
